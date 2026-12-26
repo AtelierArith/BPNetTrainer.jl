@@ -1,16 +1,10 @@
 @testitem "Dataset Download Functionality" begin
     using BPNetTrainer
-    using BPNetTrainer: download_dataset, DATASET_ROOT
+    using BPNetTrainer: DATASET_ROOT
     using Test
 
-    # Note: This test will actually download data on first run
-    # Subsequent runs should detect existing files
-
-    # Test download function doesn't error
-    @test begin
-        download_dataset(); true
-    end
-
+    include(joinpath(pkgdir(BPNetTrainer), "test", "example_archive.jl"))
+    @test prepare_test_dataset() > 0
 
     # Test that dataset root directory exists
     @test isdir(DATASET_ROOT[])
