@@ -1,11 +1,12 @@
 """
-    download_dataset()
+    download_dataset(; url=...)
 
 Download and extract the example TiO₂ dataset for BPNet training.
 
 This function downloads a compressed example dataset from the AENET project
 containing TiO₂ structures with Chebyshev basis functions. The dataset is
-automatically decompressed and extracted for immediate use.
+automatically decompressed and extracted for immediate use. Supply a URL
+for a local archive or mirror with the same layout to use another source.
 
 # Process
 1. Downloads `aenet-example-02-TiO2-Chebyshev.tar.bz2` from ann.atomistic.net
@@ -32,8 +33,9 @@ download_dataset()  # Downloads and extracts example TiO₂ data
 - [`generate_example_dataset()`](@ref): Process the downloaded data for training
 - [`switchdatasetdir!()`](@ref): Change the download directory
 """
-function download_dataset()
-    url = "http://ann.atomistic.net/files/aenet-example-02-TiO2-Chebyshev.tar.bz2"
+function download_dataset(;
+    url = "https://ann.atomistic.net/files/aenet-example-02-TiO2-Chebyshev.tar.bz2",
+)
     bz2name = "aenet-example-02-TiO2-Chebyshev.tar.bz2"
     tarname = first(splitext(bz2name))
     bz2path = joinpath(DATASET_ROOT[], bz2name)
