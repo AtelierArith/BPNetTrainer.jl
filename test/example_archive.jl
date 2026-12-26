@@ -18,9 +18,9 @@ function prepare_test_dataset()
                 # total energy = $(-15.0 + 0.01i) eV
 
                 ATOMS
-                Ti 0.0 0.0 0.0
-                O $(1.8 + 0.005i) 0.0 0.0
-                O 0.0 $(2.0 - 0.004i) 0.0
+                Ti 0.0 0.0 0.0 0.0 0.0 0.0
+                O $(1.8 + 0.005i) 0.0 0.0 0.0 0.0 0.0
+                O 0.0 $(2.0 - 0.004i) 0.0 0.0 0.0 0.0
                 """)
         end
         tar = BPNetTrainer.Tar.create(root, joinpath(dir, "example.tar"))

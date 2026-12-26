@@ -15,9 +15,8 @@
     @test isfile(tomlpath)
 
     # Download and generate test data (should not fail)
-    include("example_archive.jl")
-    n = prepare_test_dataset()
-    BPNetTrainer.generate_example_dataset(n)
+    BPNetTrainer.download_dataset()
+    BPNetTrainer.generate_example_dataset()
 
     # Test dataset creation
     bpdata, toml_config = BPDataset(tomlpath)
@@ -58,7 +57,7 @@ end
     Random.seed!(42)
 
     # Set up test data
-    include("example_archive.jl")
+    include(joinpath(pkgdir(BPNetTrainer), "test", "example_archive.jl"))
     n = prepare_test_dataset()
     BPNetTrainer.generate_example_dataset(n)
 
